@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.sql.gz
+*.log
+node_modules/
+dist/
+build/
+.gradle/
+secure_storage/
+data/
+backups/

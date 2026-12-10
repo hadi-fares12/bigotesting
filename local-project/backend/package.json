@@ -1,0 +1,33 @@
+{
+  "name": "bigo-live-management-server",
+  "version": "1.0.0",
+  "description": "BIGO LIVE Real-Time Platform Backend & Verification Engine",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts",
+    "test": "ts-node src/tests/integration.test.ts",
+    "test:v22": "ts-node src/tests/v22FanLotteryWorkflow.test.ts",
+    "test:all": "ts-node src/tests/integration.test.ts && ts-node src/tests/javaIntegration.test.ts && ts-node src/tests/v22FanLotteryWorkflow.test.ts"
+  },
+  "dependencies": {
+    "@types/qrcode": "^1.5.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "pg": "^8.13.1",
+    "puppeteer-core": "^25.16.0",
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.2",
+    "@types/pg": "^8.11.10",
+    "@types/ws": "^8.5.13",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.2"
+  }
+}

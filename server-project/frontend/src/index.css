@@ -1,0 +1,233 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   BIGO LIVE PRO — Modern Light SaaS Design System (Figma / Stripe / Linear Light)
+   Pure White Surfaces • Soft Alabaster Canvas • Crisp Indigo Accents • Zero Dark Mode
+   ============================================================ */
+:root {
+  color-scheme: light;
+
+  --bg-base: #F4F7FB;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F8FAFC;
+  --bg-card-hover: #F1F5F9;
+  --border-subtle: #E2E8F0;
+  --border-strong: #CBD5E1;
+
+  --ink: #0F172A;
+  --ink-muted: #475569;
+  --ink-faint: #64748B;
+
+  --accent: #4F46E5;
+  --accent-strong: #4338CA;
+  --accent-soft: #EEF2FF;
+  --accent-glow: rgba(79, 70, 229, 0.14);
+
+  --success: #059669;
+  --warning: #D97706;
+  --danger: #E11D48;
+  --purple: #7C3AED;
+
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 16px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 12px 32px -8px rgba(15, 23, 42, 0.10), 0 4px 12px -4px rgba(15, 23, 42, 0.05);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-base);
+}
+
+@layer base {
+  body {
+    @apply antialiased;
+    font-family: "Inter", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background-color: var(--bg-base);
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(79, 70, 229, 0.05) 0%, transparent 45%),
+      radial-gradient(circle at 85% 100%, rgba(14, 165, 233, 0.05) 0%, transparent 45%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+}
+
+.text-ink { color: var(--ink) !important; }
+
+/* ---- Clean Minimal Light Scrollbars ---- */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: #F1F5F9; }
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ---- Light SaaS Surface Primitives ---- */
+.glass-panel {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+}
+
+.glass-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.glass-card:hover {
+  border-color: #C7D2FE;
+  box-shadow: var(--shadow-md);
+}
+
+.glass-input {
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  color: #0F172A;
+  transition: all 0.15s ease;
+}
+
+.glass-input:focus {
+  background: #FFFFFF;
+  border-color: #4F46E5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+  outline: none;
+}
+
+/* ============================================================
+   GLOBAL LIGHT-THEME HARMONIZER FOR LEGACY DARK CHILD PANELS
+   Automatically elevates all inner panels/cards/tables to crisp Light Mode
+   without breaking colored action buttons (indigo/emerald/rose/blue/amber)
+   ============================================================ */
+.light-saas-root [class*="bg-[#0"],
+.light-saas-root [class*="bg-[#1"],
+.light-saas-root [class*="from-[#0"]:not(button),
+.light-saas-root [class*="from-[#1"]:not(button),
+.light-saas-root [class*="bg-slate-950"],
+.light-saas-root [class*="bg-slate-900"],
+.light-saas-root [class*="bg-gray-950"],
+.light-saas-root [class*="bg-gray-900"],
+.light-saas-root [class*="bg-zinc-950"],
+.light-saas-root [class*="bg-zinc-900"] {
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  color: #0F172A !important;
+}
+
+.light-saas-root [class*="bg-slate-800"],
+.light-saas-root [class*="bg-gray-800"],
+.light-saas-root [class*="bg-zinc-800"] {
+  background-color: #F8FAFC !important;
+  color: #0F172A !important;
+}
+
+.light-saas-root [class*="bg-slate-700"],
+.light-saas-root [class*="bg-gray-700"] {
+  background-color: #F1F5F9 !important;
+  color: #0F172A !important;
+}
+
+.light-saas-root [class*="border-slate-800"],
+.light-saas-root [class*="border-slate-700"],
+.light-saas-root [class*="border-gray-800"],
+.light-saas-root [class*="border-gray-700"],
+.light-saas-root [class*="border-white/"] {
+  border-color: #E2E8F0 !important;
+}
+
+/* Readable crisp dark-slate text on white cards (preserve white text inside solid colored buttons/badges) */
+.light-saas-root .text-white:not(button):not([class*="bg-indigo-"]):not([class*="bg-blue-"]):not([class*="bg-emerald-"]):not([class*="bg-rose-"]):not([class*="bg-red-"]):not([class*="bg-amber-"]):not([class*="bg-purple-"]):not([class*="bg-violet-"]):not([class*="bg-cyan-"]):not([class*="bg-sky-"]):not([class*="bg-teal-"]):not([class*="bg-gradient-"]),
+.light-saas-root [class*="text-[#F8FAFC]"]:not([class*="bg-indigo-"]):not([class*="bg-blue-"]):not([class*="bg-emerald-"]):not([class*="bg-rose-"]):not([class*="bg-red-"]):not([class*="bg-amber-"]):not([class*="bg-purple-"]):not([class*="bg-violet-"]):not([class*="bg-cyan-"]):not([class*="bg-sky-"]):not([class*="bg-teal-"]),
+.light-saas-root [class*="text-[#f8fafc]"]:not([class*="bg-indigo-"]):not([class*="bg-blue-"]):not([class*="bg-emerald-"]):not([class*="bg-rose-"]):not([class*="bg-red-"]):not([class*="bg-amber-"]):not([class*="bg-purple-"]):not([class*="bg-violet-"]):not([class*="bg-cyan-"]):not([class*="bg-sky-"]):not([class*="bg-teal-"]),
+.light-saas-root [class*="text-[#E2E8F0]"]:not([class*="bg-indigo-"]):not([class*="bg-blue-"]):not([class*="bg-emerald-"]):not([class*="bg-rose-"]):not([class*="bg-red-"]):not([class*="bg-amber-"]):not([class*="bg-purple-"]):not([class*="bg-violet-"]):not([class*="bg-cyan-"]):not([class*="bg-sky-"]):not([class*="bg-teal-"]),
+.light-saas-root [class*="text-[#CBD5E1]"]:not([class*="bg-indigo-"]):not([class*="bg-blue-"]):not([class*="bg-emerald-"]):not([class*="bg-rose-"]):not([class*="bg-red-"]):not([class*="bg-amber-"]):not([class*="bg-purple-"]):not([class*="bg-violet-"]):not([class*="bg-cyan-"]):not([class*="bg-sky-"]):not([class*="bg-teal-"]) {
+  color: #0F172A !important;
+}
+
+.light-saas-root .text-slate-100,
+.light-saas-root .text-slate-200,
+.light-saas-root .text-gray-100,
+.light-saas-root .text-gray-200 {
+  color: #1E293B !important;
+}
+
+.light-saas-root .text-slate-300,
+.light-saas-root .text-gray-300 {
+  color: #334155 !important;
+}
+
+.light-saas-root .text-slate-400,
+.light-saas-root .text-gray-400 {
+  color: #64748B !important;
+}
+
+.light-saas-root .text-cyan-300,
+.light-saas-root .text-cyan-400,
+.light-saas-root .text-sky-300 {
+  color: #0369A1 !important;
+}
+
+.light-saas-root .text-emerald-300,
+.light-saas-root .text-emerald-400,
+.light-saas-root .text-green-300,
+.light-saas-root .text-green-400 {
+  color: #047857 !important;
+}
+
+.light-saas-root .text-amber-300,
+.light-saas-root .text-amber-400,
+.light-saas-root .text-yellow-300 {
+  color: #B45309 !important;
+}
+
+.light-saas-root .text-rose-300,
+.light-saas-root .text-rose-400,
+.light-saas-root .text-red-300,
+.light-saas-root .text-red-400 {
+  color: #BE123C !important;
+}
+
+.light-saas-root .text-indigo-300,
+.light-saas-root .text-purple-300,
+.light-saas-root .text-violet-300 {
+  color: #4338CA !important;
+}
+
+/* Inputs & selects inside child components */
+.light-saas-root input,
+.light-saas-root select,
+.light-saas-root textarea {
+  background-color: #F8FAFC !important;
+  color: #0F172A !important;
+  border-color: #CBD5E1 !important;
+}
+
+.light-saas-root input::placeholder,
+.light-saas-root textarea::placeholder {
+  color: #94A3B8 !important;
+}
+
+.light-saas-root table thead {
+  background-color: #F8FAFC !important;
+}
+
+.light-saas-root table tr {
+  border-color: #E2E8F0 !important;
+}
+
+.light-saas-root table tbody tr:hover {
+  background-color: #F8FAFC !important;
+}

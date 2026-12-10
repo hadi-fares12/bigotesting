@@ -1,0 +1,90 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.bigoplatform'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { url 'https://jitpack.io' }
+}
+
+dependencies {
+    implementation 'com.github.zhkl0228:unidbg-android:0.9.7'
+    // SEC-OIDC-001: real OIDC id_token / JWS signature + claims verification (JWKS-backed, fail-closed).
+    implementation 'com.nimbusds:nimbus-jose-jwt:10.11'
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.2'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.10.2'
+    // NOTE: must be testImplementation (not testRuntimeOnly) so LiveNetworkExclusionSafetyTest can
+    // compile against the Launcher API to prove the live-network tag exclusion actually works.
+    testImplementation 'org.junit.platform:junit-platform-launcher'
+}
+
+application {
+    mainClass = 'com.bigoplatform.Application'
+    if (org.gradle.internal.os.OperatingSystem.current().isWindows()) {
+        applicationDefaultJvmArgs = [
+            '-Djava.nio.channels.spi.SelectorProvider=sun.nio.ch.WindowsSelectorProvider'
+        ]
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.withType(Copy).configureEach {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+jar {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+// SAFETY: tests tagged "live-network" make REAL network calls to BIGO's actual production
+// infrastructure (real Edge Gateway / LBS / Linkd servers), not a local mock or loopback server.
+// They must NEVER run as part of the default `./gradlew test` task, including when a wildcarded
+// --tests filter is passed (e.g. `./gradlew test --tests "*SomeClass*"`) -- excludeTags is applied
+// by the JUnit Platform launcher itself, independently of and in addition to any --tests class/method
+// name filter, so a wildcard can never accidentally re-include an excluded tag. See
+// MobileAuthenticationServiceTest#testLiveMobileLinkdSaltExchange for the current live-network test,
+// and LiveNetworkExclusionSafetyTest for an automated check that this exclusion is actually in effect.
+test {
+    useJUnitPlatform {
+        excludeTags 'live-network'
+    }
+    systemProperty 'bigo.test.mode', 'true'
+    environment 'JAVA_INTERNAL_SECRET', System.getenv('JAVA_INTERNAL_SECRET') ?: 'bigo-internal-java-secret-v20'
+    // Guards production data/ files from being mutated by tests
+    systemProperty 'bigo.test.mode', 'true'
+}
+
+// release4 (QA F6): backup/scratch copies under src/main/resources must never be packaged into the jar.
+tasks.named('processResources') {
+    exclude '**/*.bak*', '**/*.pre-*'
+}
+
+// Explicit, separate opt-in task for live-network tests. This is the ONLY supported way to run them.
+// It requires a deliberate, unmistakable command (`./gradlew liveNetworkTest`) -- never triggered by
+// `./gradlew test`, by any --tests wildcard against the `test` task, or by CI running the default task.
+// Running this task makes REAL calls to BIGO's production infrastructure using real account credentials
+// described in the relevant test fixtures. Do not run it without explicit owner authorization.
+tasks.register('liveNetworkTest', Test) {
+    group = 'verification'
+    description = 'Runs ONLY tests tagged @Tag("live-network") (REAL calls to BIGO production infrastructure). Requires explicit owner authorization -- never run as part of normal CI/dev loops.'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform {
+        includeTags 'live-network'
+    }
+    systemProperty 'bigo.test.mode', 'true'
+    environment 'JAVA_INTERNAL_SECRET', System.getenv('JAVA_INTERNAL_SECRET') ?: 'bigo-internal-java-secret-v20'
+}
